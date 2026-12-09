@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adit — Insinyur Otomasi AI & Dokter Hewan</title>
+<meta name="description" content="Portofolio pribadi Aditya Pratama Setyawan: dokter hewan dan AI automation engineer (n8n) dari Tangerang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --fg:#0a0a0a; --muted:#737373; --line:#e7e7e7; --soft:#f6f6f6; --accent:#F16C4D; --chip:#f1f1f1;
+  color-scheme: light;
+}
+[data-theme="night"]{
+  --bg:#0b0f17; --fg:#ededed; --muted:#8b93a1; --line:#1e2633; --soft:#121826; --accent:#F16C4D; --chip:#182031;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.65; transition:background .4s,color .4s;
+}
+.wrap{max-width:640px; margin:0 auto; padding:56px 24px 120px}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--muted); text-underline-offset:3px; text-decoration-thickness:1px; transition:text-decoration-color .15s}
+a:hover{text-decoration-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+/* top bar */
+.bar{display:flex; justify-content:flex-end; gap:8px; margin-bottom:40px}
+.pill{
+  font:500 12px/1 "Geist Mono",ui-monospace,monospace; letter-spacing:.02em;
+  background:var(--chip); color:var(--fg); border:1px solid var(--line); border-radius:999px;
+  padding:8px 12px; cursor:pointer; transition:border-color .15s;
+}
+.pill:hover{border-color:var(--muted)}
+.pill[aria-pressed="true"]{border-color:var(--accent)}
+
+/* header */
+.head{display:flex; align-items:center; gap:16px; margin-bottom:28px}
+.avatar{
+  position:relative; flex:none; width:56px; height:56px; border-radius:16px; background:#202B40; color:#F16C4D;
+  display:grid; place-items:center; font:600 24px/1 "Geist Mono",monospace; overflow:hidden;
+}
+.avatar img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.avatar .dot{position:absolute; right:-3px; bottom:-3px; width:14px; height:14px; border-radius:50%; background:#22c55e; border:3px solid var(--bg)}
+h1{margin:0; font-size:16px; font-weight:500; line-height:1.3}
+.role{color:var(--muted); font-size:16px}
+
+p{margin:0 0 18px}
+.lead strong{font-weight:500}
+.links a{white-space:nowrap}
+
+/* sections */
+section{margin-top:64px}
+h2{
+  margin:0 0 20px; font:500 12px/1 "Geist Mono",monospace; text-transform:uppercase; letter-spacing:.12em; color:var(--muted);
+  display:flex; align-items:center; gap:12px;
+}
+h2::after{content:""; flex:1; height:1px; background:var(--line)}
+
+/* project list */
+.list{list-style:none; margin:0; padding:0}
+.item{display:block; padding:16px 0; border-bottom:1px solid var(--line); text-decoration:none}
+.item:first-child{padding-top:0}
+.item .row{display:flex; justify-content:space-between; align-items:baseline; gap:16px}
+.item .name{font-weight:500; display:inline-flex; align-items:center; gap:8px}
+.item .arrow{opacity:0; transform:translate(-4px,4px); transition:.2s; color:var(--accent)}
+a.item:hover .arrow{opacity:1; transform:none}
+.item .meta{color:var(--muted); font:400 12px/1.4 "Geist Mono",monospace; white-space:nowrap}
+.item .desc{color:var(--muted); margin:2px 0 0; font-size:15px; line-height:1.55}
+.tag{display:inline-block; font:500 11px/1 "Geist Mono",monospace; padding:4px 7px; border-radius:6px; background:var(--chip); color:var(--muted); margin-right:6px}
+.tag.live{color:#16a34a}
+[data-theme="night"] .tag.live{color:#4ade80}
+
+
+/* carousel: full-bleed, kartu pertama sejajar dengan kolom teks */
+.shead{display:flex; align-items:center; gap:12px; margin-bottom:20px}
+.shead h2{flex:1; margin:0}
+.nav{display:flex; gap:8px}
+.arrow-btn{width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--soft); color:var(--fg); cursor:pointer; font-size:16px; line-height:1; transition:.15s}
+.arrow-btn:hover{border-color:var(--muted)}
+.arrow-btn:disabled{opacity:.35; cursor:default}
+body{overflow-x:clip}
+.car{--col:min(592px, 100vw - 48px); width:100vw; margin-left:calc(50% - 50vw)}
+.track{
+  display:flex; gap:24px; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scrollbar-width:none;
+  padding:4px calc((100vw - var(--col)) / 2);
+  scroll-padding-inline:calc((100vw - var(--col)) / 2);
+}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(560px, var(--col)); min-width:0; scroll-snap-align:start; text-decoration:none; display:block}
+.shot{aspect-ratio:1120/746; border-radius:28px; overflow:hidden; isolation:isolate; background:var(--soft)}
+.stage{width:100%; height:100%; background:var(--g); padding:9%; display:grid; place-items:center; transition:scale .3s cubic-bezier(.23,1,.32,1); will-change:scale}
+.stage img{display:block; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.30)}
+.slide:hover .stage, .slide:focus-visible .stage{scale:1.04}
+.slide:focus-visible{outline:2px solid var(--accent); outline-offset:4px; border-radius:28px}
+.slide .cap{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:14px}
+.slide .name{font-weight:500}
+.slide .meta{color:var(--muted); font:400 12px/1.4 "Geist Mono",monospace}
+.slide .desc{color:var(--muted); margin:2px 0 0; font-size:15px; line-height:1.55}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}}
+
+/* experience */
+.exp{display:grid; grid-template-columns:1fr auto; gap:2px 16px; padding:12px 0; border-bottom:1px solid var(--line)}
+.exp:first-child{padding-top:0}
+.exp .t{font-weight:500}
+.exp .s{color:var(--muted); font-size:15px}
+.exp .d{color:var(--muted); font:400 12px/1.8 "Geist Mono",monospace; grid-row:1; grid-column:2}
+
+/* content card */
+.card{background:var(--soft); border:1px solid var(--line); border-radius:16px; padding:20px}
+.card p{margin:0; color:var(--muted); font-size:15px}
+.card p+p{margin-top:12px}
+.swatches{display:flex; gap:8px; margin-top:16px}
+.sw{width:28px; height:28px; border-radius:8px; border:1px solid var(--line)}
+
+/* tools */
+.tools{display:flex; flex-wrap:wrap; gap:8px}
+.tools small{font:400 11px/1 "Geist Mono",monospace; color:var(--muted); margin-left:6px}
+.tools span{font:500 13px/1 "Geist Mono",monospace; background:var(--chip); border:1px solid var(--line); padding:9px 12px; border-radius:10px}
+
+/* CTA */
+.cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:500; font-size:15px;
+  padding:12px 18px; border-radius:12px; border:1px solid var(--line); background:var(--soft); transition:.15s;
+}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.btn.primary:hover{opacity:.88}
+
+footer{margin-top:80px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+.reveal{opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none} body{transition:none}}
+@media (max-width:480px){.item .row{flex-direction:column; gap:2px}.exp{grid-template-columns:1fr}.exp .d{grid-row:auto; grid-column:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <button class="pill" id="lang" aria-label="Ganti bahasa / Switch language">EN</button>
+    <button class="pill" id="theme" aria-pressed="false" aria-label="Ganti tema siang / malam">☼ / ☾</button>
+  </div>
+
+  <header class="head reveal">
+    <div class="avatar" aria-hidden="true">
+      <span>A</span>
+      <img src="img/adit.jpg" alt="Adit" onload="this.previousElementSibling.remove()" onerror="this.remove()">
+      <span class="dot"></span>
+    </div>
+    <div>
+      <h1>Adit</h1>
+      <div class="role" data-i18n="role">Insinyur Otomasi AI · Tangerang, Indonesia</div>
+    </div>
+  </header>
+
+  <div class="reveal lead">
+    <p data-i18n-html="intro1">Saya <strong>Aditya Pratama Setyawan</strong>, dokter hewan (drh) yang beralih membangun otomasi dengan AI. Sehari-hari saya praktik di beberapa klinik hewan di Banten, lalu di waktu lainnya saya merancang workflow <strong>n8n</strong>, bot Telegram, dan aplikasi untuk bisnis kecil.</p>
+    <p data-i18n-html="intro2">Saya membuat <a href="https://sakurapi.netlify.app" target="_blank" rel="noopener">SakuRapi</a>, <a href="https://takarvet-app.netlify.app" target="_blank" rel="noopener">TakarVet</a>, dan <a href="https://klikkonten.netlify.app" target="_blank" rel="noopener">KlikKonten</a>, serta membagikan prosesnya lewat video pendek.</p>
+    <p class="links" data-i18n-html="find">Temui saya di <a href="https://www.linkedin.com/in/aditya-pratama-setyawan-170620408" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://instagram.com/adityaprt_st" target="_blank" rel="noopener">Instagram</a>, atau <a href="https://wa.me/6281289905507" target="_blank" rel="noopener">WhatsApp</a>. Untuk jasa otomasi tim, kunjungi <a href="https://tama-ai-automate.netlify.app" target="_blank" rel="noopener">Tama Ai Automate</a>.</p>
+  </div>
+
+  <section class="reveal">
+    <div class="shead">
+      <h2 data-i18n="h_work">Karya terpilih</h2>
+      <div class="nav">
+        <button class="arrow-btn" id="prev" aria-label="Sebelumnya">←</button>
+        <button class="arrow-btn" id="next" aria-label="Berikutnya">→</button>
+      </div>
+    </div>
+    <div class="car"><div class="track" id="track" tabindex="0" aria-label="Karya terpilih">
+      <a class="slide" href="https://sakurapi.netlify.app" target="_blank" rel="noopener">
+        <div class="shot"><div class="stage" style="--g:linear-gradient(135deg,#0f1f6b,#3a6be0)"><img src="img/sakurapi.jpg" alt="Tampilan situs SakuRapi" loading="lazy"></div></div>
+        <div class="cap"><span class="name">SakuRapi ↗</span><span class="meta">2026</span></div>
+        <p class="desc" data-i18n="p_saku"><span class="tag live">Uji tertutup</span>Aplikasi Android pencatat keuangan untuk dompet pribadi dan usaha, dengan input cepat dan pindai struk berbasis AI.</p>
+      </a>
+      <a class="slide" href="https://takarvet-app.netlify.app" target="_blank" rel="noopener">
+        <div class="shot"><div class="stage" style="--g:linear-gradient(135deg,#492258,#A56ABD)"><img src="img/takarvet.jpg" alt="Tampilan aplikasi TakarVet" loading="lazy"></div></div>
+        <div class="cap"><span class="name">TakarVet ↗</span><span class="meta">2026</span></div>
+        <p class="desc" data-i18n="p_takar"><span class="tag live">Web</span>Kalkulator dosis obat untuk anjing dan kucing, termasuk hitungan puyer dan kapsul, untuk dokter hewan dan paramedis.</p>
+      </a>
+      <a class="slide" href="https://klikkonten.netlify.app" target="_blank" rel="noopener">
+        <div class="shot"><div class="stage" style="--g:linear-gradient(135deg,#1a1409,#f5b82e)"><img src="img/klikkonten.jpg" alt="Tampilan situs KlikKonten" loading="lazy"></div></div>
+        <div class="cap"><span class="name">KlikKonten ↗</span><span class="meta">2026</span></div>
+        <p class="desc" data-i18n="p_klik"><span class="tag live">Live</span>Bot Telegram yang membantu membuat konten, dengan halaman produk sendiri.</p>
+      </a>
+      <a class="slide" href="https://tama-ai-automate.netlify.app" target="_blank" rel="noopener">
+        <div class="shot"><div class="stage" style="--g:linear-gradient(135deg,#202B40,#F16C4D)"><img src="img/tama.jpg" alt="Tampilan situs Tama Ai Automate" loading="lazy"></div></div>
+        <div class="cap"><span class="name">Tama Ai Automate ↗</span><span class="meta">2026</span></div>
+        <p class="desc" data-i18n="p_tama"><span class="tag live">Live</span>Situs tim jasa otomasi n8n dan AI: layanan, studi kasus, dan paket harga.</p>
+      </a>
+    </div></div>
+  </section>
+
+  <section class="reveal">
+    <h2 data-i18n="h_auto">Otomasi n8n</h2>
+    <ul class="list">
+      <li><div class="item">
+        <div class="row"><span class="name">Bot Buku Kas Klinik</span><span class="meta">n8n</span></div>
+        <p class="desc" data-i18n="p_kas"><span class="tag">Uji coba</span>Pencatatan kas lewat grup Telegram: foto struk dibaca Gemini ke Google Sheets, persetujuan kasbon, dan laporan otomatis tiap malam.</p>
+      </div></li>
+      <li><div class="item">
+        <div class="row"><span class="name">Uno Content Studio</span><span class="meta">n8n</span></div>
+        <p class="desc" data-i18n="p_uno"><span class="tag">Internal</span>Alur otomatis pembuat video stickman untuk konten klinik, dikendalikan dari bot Telegram.</p>
+      </div></li>
+      <li><div class="item">
+        <div class="row"><span class="name">CV Screening Automation</span><span class="meta">n8n</span></div>
+        <p class="desc" data-i18n="p_cv"><span class="tag">Uji coba</span>Formulir lamaran, penilaian CV oleh Gemini, penjadwalan wawancara, dan email otomatis.</p>
+      </div></li>
+      <li><div class="item">
+        <div class="row"><span class="name">V-PASS · Penilaian Vendor</span><span class="meta">n8n</span></div>
+        <p class="desc" data-i18n="p_vpass"><span class="tag">Klien</span>Seleksi vendor baru dan evaluasi vendor lama per semester, dengan laporan harian Telegram dan ringkasan Gemini untuk manajemen.</p>
+      </div></li>
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <h2 data-i18n="h_exp">Pengalaman</h2>
+    <div class="exp"><span class="t">Dokter Hewan</span><span class="d">Banten</span><span class="s" data-i18n="e1">Uno Cat Care · Rajanti Gading Serpong · Homevet</span></div>
+    <div class="exp"><span class="t" data-i18n="e2t">Otomasi AI (n8n)</span><span class="d" data-i18n="e2d">Freelance</span><span class="s" data-i18n="e2">Workflow n8n untuk bisnis kecil dan menengah, juga lewat Upwork</span></div>
+    <div class="exp"><span class="t">Drh, Universitas Syiah Kuala</span><span class="d"></span><span class="s" data-i18n="e3">Kedokteran hewan</span></div>
+  </section>
+
+  <section class="reveal">
+    <h2 data-i18n="h_content">Konten</h2>
+    <div class="card">
+      <p data-i18n="c1">Satu akun, dua persona: workflow AI dan teknologi terbaru, bercampur dengan cerita harian dan wawasan medis dari dunia kedokteran hewan. Dibawakan oleh karakter pixel-art Adit, dalam video vertikal pendek.</p>
+      <div class="swatches" aria-hidden="true">
+        <span class="sw" style="background:#202B40"></span><span class="sw" style="background:#F16C4D"></span><span class="sw" style="background:#69508F"></span><span class="sw" style="background:#E9E0F5"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 data-i18n="h_tools">Alat yang saya pakai</h2>
+    <div class="tools">
+      <span>n8n <small data-i18n="since">sejak Agu 2026</small></span><span>Claude Code <small data-i18n="since">sejak Agu 2026</small></span><span>CapCut <small data-i18n="since">sejak Agu 2026</small></span><span>Termul <small data-i18n="since">sejak Agu 2026</small></span><span>Gemini</span><span>Telegram Bot</span><span>Supabase</span><span>Google Sheets</span><span>Figma</span><span>Netlify</span>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 data-i18n="h_contact">Ayo ngobrol</h2>
+    <p data-i18n="contact">Punya proses yang berulang dan melelahkan? Ceritakan, mungkin bisa diotomasi.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://wa.me/6281289905507" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://www.linkedin.com/in/aditya-pratama-setyawan-170620408" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://instagram.com/adityaprt_st" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Aditya Pratama Setyawan</span>
+    <span data-i18n="foot">Dibuat di Tangerang</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var T = {
+    id:{
+      role:"Insinyur Otomasi AI · Tangerang, Indonesia",
+      intro1:"Saya <strong>Aditya Pratama Setyawan</strong>, dokter hewan (drh) yang beralih membangun otomasi dengan AI. Sehari-hari saya praktik di beberapa klinik hewan di Banten, lalu di waktu lainnya saya merancang workflow <strong>n8n</strong>, bot Telegram, dan aplikasi untuk bisnis kecil.",
+      intro2:'Saya membuat <a href="https://sakurapi.netlify.app" target="_blank" rel="noopener">SakuRapi</a>, <a href="https://takarvet-app.netlify.app" target="_blank" rel="noopener">TakarVet</a>, dan <a href="https://klikkonten.netlify.app" target="_blank" rel="noopener">KlikKonten</a>, serta membagikan prosesnya lewat video pendek.',
+      find:'Temui saya di <a href="https://www.linkedin.com/in/aditya-pratama-setyawan-170620408" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://instagram.com/adityaprt_st" target="_blank" rel="noopener">Instagram</a>, atau <a href="https://wa.me/6281289905507" target="_blank" rel="noopener">WhatsApp</a>. Untuk jasa otomasi tim, kunjungi <a href="https://tama-ai-automate.netlify.app" target="_blank" rel="noopener">Tama Ai Automate</a>.',
+      h_work:"Karya terpilih", h_auto:"Otomasi n8n", h_exp:"Pengalaman", h_content:"Konten", h_tools:"Alat yang saya pakai", h_contact:"Ayo ngobrol",
+      p_saku:'<span class="tag live">Uji tertutup</span>Aplikasi Android pencatat keuangan untuk dompet pribadi dan usaha, dengan input cepat dan pindai struk berbasis AI.',
+      p_takar:'<span class="tag live">Web</span>Kalkulator dosis obat untuk anjing dan kucing, termasuk hitungan puyer dan kapsul, untuk dokter hewan dan paramedis.',
+      p_klik:'<span class="tag live">Live</span>Bot Telegram yang membantu membuat konten, dengan halaman produk sendiri.',
+      p_tama:'<span class="tag live">Live</span>Situs tim jasa otomasi n8n dan AI: layanan, studi kasus, dan paket harga.',
+      p_kas:'<span class="tag">Uji coba</span>Pencatatan kas lewat grup Telegram: foto struk dibaca Gemini ke Google Sheets, persetujuan kasbon, dan laporan otomatis tiap malam.',
+      p_uno:'<span class="tag">Internal</span>Alur otomatis pembuat video stickman untuk konten klinik, dikendalikan dari bot Telegram.',
+      p_cv:'<span class="tag">Uji coba</span>Formulir lamaran, penilaian CV oleh Gemini, penjadwalan wawancara, dan email otomatis.',
+      p_vpass:'<span class="tag">Klien</span>Seleksi vendor baru dan evaluasi vendor lama per semester, dengan laporan harian Telegram dan ringkasan Gemini untuk manajemen.',
+      e1:"Uno Cat Care · Rajanti Gading Serpong · Homevet", e2t:"Otomasi AI (n8n)", e2d:"Freelance", e2:"Workflow n8n untuk bisnis kecil dan menengah, juga lewat Upwork", e3:"Kedokteran hewan",
+      c1:"Satu akun, dua persona: workflow AI dan teknologi terbaru, bercampur dengan cerita harian dan wawasan medis dari dunia kedokteran hewan. Dibawakan oleh karakter pixel-art Adit, dalam video vertikal pendek.",
+      since:"sejak Agu 2026", contact:"Punya proses yang berulang dan melelahkan? Ceritakan, mungkin bisa diotomasi.", foot:"Dibuat di Tangerang"
+    },
+    en:{
+      role:"AI Automation Engineer · Tangerang, Indonesia",
+      intro1:"I'm <strong>Aditya Pratama Setyawan</strong>, a veterinarian (DVM) turned AI automation builder. By day I practice at several animal clinics in Banten; the rest of the time I design <strong>n8n</strong> workflows, Telegram bots and apps for small businesses.",
+      intro2:'I built <a href="https://sakurapi.netlify.app" target="_blank" rel="noopener">SakuRapi</a>, <a href="https://takarvet-app.netlify.app" target="_blank" rel="noopener">TakarVet</a> and <a href="https://klikkonten.netlify.app" target="_blank" rel="noopener">KlikKonten</a>, and share the process in short videos.',
+      find:'Find me on <a href="https://www.linkedin.com/in/aditya-pratama-setyawan-170620408" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://instagram.com/adityaprt_st" target="_blank" rel="noopener">Instagram</a> or <a href="https://wa.me/6281289905507" target="_blank" rel="noopener">WhatsApp</a>. For team automation services, visit <a href="https://tama-ai-automate.netlify.app" target="_blank" rel="noopener">Tama Ai Automate</a>.',
+      h_work:"Selected work", h_auto:"n8n automations", h_exp:"Experience", h_content:"Content", h_tools:"Tools I use", h_contact:"Let's talk",
+      p_saku:'<span class="tag live">Closed test</span>Android money manager for personal and business wallets, with quick input and AI receipt scanning.',
+      p_takar:'<span class="tag live">Web</span>Drug dose calculator for dogs and cats, including compounded powder and capsule counts, for veterinarians and paramedics.',
+      p_klik:'<span class="tag live">Live</span>A Telegram bot that helps create content, with its own product page.',
+      p_tama:'<span class="tag live">Live</span>Team site for n8n and AI automation services: offerings, case studies and pricing.',
+      p_kas:'<span class="tag">Trial</span>Cash book in a Telegram group: receipt photos read by Gemini into Google Sheets, advance-payment approvals and automatic nightly reports.',
+      p_uno:'<span class="tag">Internal</span>Automated stickman-video pipeline for clinic content, controlled from a Telegram bot.',
+      p_cv:'<span class="tag">Trial</span>Application form, CV scoring by Gemini, interview scheduling and automatic email.',
+      p_vpass:'<span class="tag">Client</span>New-vendor selection and semester evaluation of existing vendors, with daily Telegram reports and a Gemini summary for management.',
+      e1:"Uno Cat Care · Rajanti Gading Serpong · Homevet", e2t:"AI Automation (n8n)", e2d:"Freelance", e2:"n8n workflows for small and mid-sized businesses, also via Upwork", e3:"Veterinary medicine",
+      c1:"One account, two personas: AI workflows and current tech, mixed with daily stories and medical insight from the veterinary world. Hosted by the pixel-art character Adit, in short vertical videos.",
+      since:"since Aug 2026", contact:"Got a repetitive, draining process? Tell me about it, it might be automatable.", foot:"Made in Tangerang"
+    }
+  };
+
+  var root = document.documentElement;
+  function setLang(l){
+    var d = T[l];
+    root.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ if(d[el.dataset.i18n]!=null) el.innerHTML = d[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){ if(d[el.dataset.i18nHtml]!=null) el.innerHTML = d[el.dataset.i18nHtml]; });
+    document.getElementById('lang').textContent = l === 'id' ? 'EN' : 'ID';
+    document.title = l === 'id' ? 'Adit — Insinyur Otomasi AI & Dokter Hewan' : 'Adit — AI Automation Engineer & Veterinarian';
+    try{ localStorage.setItem('lang', l); }catch(e){}
+  }
+
+  // Tema otomatis mengikuti jam WIB: siang 06.00-18.00, malam 18.01-05.59
+  function wibIsDay(){
+    var h = parseInt(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Jakarta'}).format(new Date()),10);
+    return h >= 6 && h < 18;
+  }
+  function setTheme(t, manual){
+    if(t === 'night') root.setAttribute('data-theme','night'); else root.removeAttribute('data-theme');
+    document.getElementById('theme').setAttribute('aria-pressed', manual ? 'true' : 'false');
+    if(manual){ try{ localStorage.setItem('theme', t); }catch(e){} }
+  }
+
+  var lang = 'id', theme = null;
+  try{ var sl = localStorage.getItem('lang'); if(sl) lang = sl; theme = localStorage.getItem('theme'); }catch(e){}
+  setLang(lang);
+  if(theme){ setTheme(theme, true); } else { setTheme(wibIsDay() ? 'day' : 'night', false); }
+
+  document.getElementById('lang').addEventListener('click', function(){ setLang(root.lang === 'id' ? 'en' : 'id'); });
+  document.getElementById('theme').addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme') === 'night' ? 'day' : 'night', true);
+  });
+
+
+  // carousel
+  var track = document.getElementById('track'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  function step(){ var sl = track.querySelector('.slide'); return sl ? sl.getBoundingClientRect().width + 16 : 300; }
+  function upd(){ prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+  prev.addEventListener('click', function(){ track.scrollBy({left:-step(), behavior:'smooth'}); });
+  next.addEventListener('click', function(){ track.scrollBy({left:step(), behavior:'smooth'}); });
+  track.addEventListener('scroll', upd, {passive:true});
+  track.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'){ e.preventDefault(); next.click(); } if(e.key==='ArrowLeft'){ e.preventDefault(); prev.click(); } });
+  window.addEventListener('resize', upd); upd();
+
+  // muncul halus saat scroll
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.08});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>
