@@ -195,7 +195,7 @@ footer{margin-top:80px; color:var(--muted); font-size:13px; display:flex; justif
       <a class="slide" href="https://klikkonten.netlify.app" target="_blank" rel="noopener">
         <div class="shot"><div class="stage" style="--g:linear-gradient(135deg,#1a1409,#f5b82e)"><img src="img/klikkonten.jpg" alt="Tampilan situs KlikKonten" loading="lazy"></div></div>
         <div class="cap"><span class="name">KlikKonten ↗</span><span class="meta">2026</span></div>
-        <p class="desc" data-i18n="p_klik"><span class="tag live">Live</span>Bot Telegram yang membantu membuat konten, dengan halaman produk sendiri.</p>
+        <p class="desc" data-i18n="p_klik"><span class="tag live">Live</span>Bot Telegram dengan backend n8n: ketik judul video, AI menulis naskah dan narasi, setujui atau revisi lewat chat, lalu video 9:16 dirender. Error dilaporkan ke Telegram. Dipakai untuk video stickman TikTok sebuah klinik hewan, video teratasnya ditonton 78,1 rb kali.</p>
       </a>
       <a class="slide" href="https://tama-ai-automate.netlify.app" target="_blank" rel="noopener">
         <div class="shot"><div class="stage" style="--g:linear-gradient(135deg,#202B40,#F16C4D)"><img src="img/tama.jpg" alt="Tampilan situs Tama Ai Automate" loading="lazy"></div></div>
@@ -215,6 +215,10 @@ footer{margin-top:80px; color:var(--muted); font-size:13px; display:flex; justif
       <li><div class="item">
         <div class="row"><span class="name">Uno Content Studio</span><span class="meta">n8n</span></div>
         <p class="desc" data-i18n="p_uno"><span class="tag">Internal</span>Alur otomatis pembuat video stickman untuk konten klinik, dikendalikan dari bot Telegram.</p>
+      </div></li>
+      <li><div class="item">
+        <div class="row"><span class="name">Clipper</span><span class="meta">n8n</span></div>
+        <p class="desc" data-i18n="p_clip"><span class="tag">Dipakai</span>Alat yang saya buat dan pakai sendiri untuk kerja clipping berbayar: workflow relay n8n yang dikendalikan dari Telegram mengirim tugas ke worker di laptop saya, lalu worker memotong video panjang jadi klip pendek.</p>
       </div></li>
       <li><div class="item">
         <div class="row"><span class="name">CV Screening Automation</span><span class="meta">n8n</span></div>
@@ -284,10 +288,11 @@ footer{margin-top:80px; color:var(--muted); font-size:13px; display:flex; justif
       p_kapal:'<span class="tag">Pilot</span>Spreadsheet penjualan harian operator kapal dibaca dan divalidasi, lalu jadi laporan PDF/PPTX di Telegram dengan narasi Gemini, plus bot tanya-jawab. Angka dihitung dan dicek kode, bukan AI. Masih pilot dengan data dummy.',
       p_saku:'<span class="tag live">Uji tertutup</span>Aplikasi Android pencatat keuangan untuk dompet pribadi dan usaha, dengan input cepat dan pindai struk berbasis AI.',
       p_takar:'<span class="tag live">Web</span>Kalkulator dosis obat untuk anjing dan kucing, termasuk hitungan puyer dan kapsul, untuk dokter hewan dan paramedis.',
-      p_klik:'<span class="tag live">Live</span>Bot Telegram yang membantu membuat konten, dengan halaman produk sendiri.',
+      p_klik:'<span class="tag live">Live</span>Bot Telegram dengan backend n8n: ketik judul video, AI menulis naskah dan narasi, setujui atau revisi lewat chat, lalu video 9:16 dirender. Error dilaporkan ke Telegram. Dipakai untuk video stickman TikTok sebuah klinik hewan, video teratasnya ditonton 78,1 rb kali.',
       p_tama:'<span class="tag live">Live</span>Situs tim jasa otomasi n8n dan AI: layanan, studi kasus, dan paket harga.',
       p_kas:'<span class="tag">Uji coba</span>Pencatatan kas lewat grup Telegram: foto struk dibaca Gemini ke Google Sheets, persetujuan kasbon, dan laporan otomatis tiap malam.',
       p_uno:'<span class="tag">Internal</span>Alur otomatis pembuat video stickman untuk konten klinik, dikendalikan dari bot Telegram.',
+      p_clip:'<span class="tag">Dipakai</span>Alat yang saya buat dan pakai sendiri untuk kerja clipping berbayar: workflow relay n8n yang dikendalikan dari Telegram mengirim tugas ke worker di laptop saya, lalu worker memotong video panjang jadi klip pendek.',
       p_cv:'<span class="tag">Uji coba</span>Formulir lamaran, penilaian CV oleh Gemini, penjadwalan wawancara, dan email otomatis.',
       p_vpass:'<span class="tag">Klien</span>Seleksi vendor baru dan evaluasi vendor lama per semester, dengan laporan harian Telegram dan ringkasan Gemini untuk manajemen.',
       e1:"Uno Cat Care · Rajanti Gading Serpong · Homevet", e2t:"Otomasi AI (n8n)", e2d:"Freelance", e2:"Workflow n8n untuk bisnis kecil dan menengah, juga lewat Upwork", e3:"Kedokteran hewan",
@@ -304,10 +309,11 @@ footer{margin-top:80px; color:var(--muted); font-size:13px; display:flex; justif
       p_kapal:'<span class="tag">Pilot</span>A ship operator\'s daily sales spreadsheets are parsed and validated, then turned into PDF/PPTX reports on Telegram with a Gemini narrative, plus a Q&amp;A bot. Numbers are computed and checked by code, not AI. Still a pilot on dummy data.',
       p_saku:'<span class="tag live">Closed test</span>Android money manager for personal and business wallets, with quick input and AI receipt scanning.',
       p_takar:'<span class="tag live">Web</span>Drug dose calculator for dogs and cats, including compounded powder and capsule counts, for veterinarians and paramedics.',
-      p_klik:'<span class="tag live">Live</span>A Telegram bot that helps create content, with its own product page.',
+      p_klik:'<span class="tag live">Live</span>A Telegram bot with an n8n backend: type a video title, AI writes the script and narration, approve or revise it in chat, and it renders a 9:16 video. Errors are reported back to Telegram. Used for a vet clinic\'s stickman TikTok videos; the top one reached 78.1K views.',
       p_tama:'<span class="tag live">Live</span>Team site for n8n and AI automation services: offerings, case studies and pricing.',
       p_kas:'<span class="tag">Trial</span>Cash book in a Telegram group: receipt photos read by Gemini into Google Sheets, advance-payment approvals and automatic nightly reports.',
       p_uno:'<span class="tag">Internal</span>Automated stickman-video pipeline for clinic content, controlled from a Telegram bot.',
+      p_clip:'<span class="tag">In use</span>A tool I built and use for my own paid clipping work: an n8n relay workflow, controlled from Telegram, sends each job to a local worker on my laptop that cuts long videos into short clips.',
       p_cv:'<span class="tag">Trial</span>Application form, CV scoring by Gemini, interview scheduling and automatic email.',
       p_vpass:'<span class="tag">Client</span>New-vendor selection and semester evaluation of existing vendors, with daily Telegram reports and a Gemini summary for management.',
       e1:"Uno Cat Care · Rajanti Gading Serpong · Homevet", e2t:"AI Automation (n8n)", e2d:"Freelance", e2:"n8n workflows for small and mid-sized businesses, also via Upwork", e3:"Veterinary medicine",
